@@ -29,8 +29,9 @@ Centraliser la gestion des tâches, garantir une répartition **équitable**, as
 
 - **Frontend** : React.js, Context API
 - **Backend** : Node.js, Express.js, API REST
-- **Base de données** : MongoDB Atlas
-- **Temps réel** : WebSocket
+- **Base de données** : MongoDB avec Mongoose (local ou MongoDB Atlas)
+- **Temps réel** : Socket.IO
+- **Emails** : SMTP optionnel ; sans identifiants SMTP, les emails sont simulés dans le terminal backend
 - **Outils** : VS Code, Postman
 
 ## 📐 Conception UML
@@ -39,12 +40,16 @@ Diagramme de classes, cas d'utilisation et 5 diagrammes de séquence.
 
 ## 🚀 Installation
 
+Prérequis : Node.js et MongoDB local, ou un URI MongoDB Atlas.
+
+Installer les dépendances dans deux terminaux :
+
 ### Backend
 
 ```bash
 cd backend
 npm install
-npm run dev
+npm start
 ```
 
 ### Frontend
@@ -55,9 +60,23 @@ npm install
 npm start
 ```
 
-### Configuration
+L'interface est disponible sur `http://localhost:3000` et l'API sur `http://localhost:5000`.
 
-Créer un fichier `backend/.env` local à partir des variables nécessaires à l'application. Ne jamais publier ce fichier, car il contient les secrets JWT, SMTP et MongoDB.
+### Configuration du backend
+
+Copier `backend/.env.example` vers `backend/.env`, puis définir les valeurs selon votre environnement. Sous PowerShell :
+
+```powershell
+Copy-Item backend/.env.example backend/.env
+```
+
+- **MongoDB local** : `MONGO_URI=mongodb://localhost:27017/taskme` (valeur par défaut du serveur).
+- **MongoDB Atlas** : remplacer `MONGO_URI` par l'URI de votre cluster.
+- **Emails en mode développement** : laisser `SMTP_USER` et `SMTP_PASS` vides ; les messages seront affichés dans le terminal.
+- **Envoi réel d'emails** : renseigner les identifiants SMTP et `SMTP_FROM`.
+- **JWT** : définir `JWT_SECRET` avec une valeur aléatoire privée.
+
+Ne partagez pas et ne poussez jamais `backend/.env` : il peut contenir des identifiants et secrets.
 
 ## 📁 Structure
 
