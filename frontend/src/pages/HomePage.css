@@ -1,0 +1,364 @@
+/* Global Home Styles */
+.home-container {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 80px);
+    /* Adjust based on navbar height */
+    align-items: center;
+    overflow-x: hidden;
+}
+
+/* --- Hero Section --- */
+.hero-section {
+    width: 100%;
+    min-height: 600px;
+    background: linear-gradient(-45deg, #1A1A2E, #16213E, #0F3460, #4e54c8);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+    margin-bottom: 2rem;
+}
+
+@keyframes gradientBG {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.hero-content {
+    max-width: 900px;
+    z-index: 2;
+    animation: fadeInUp 1s ease-out;
+}
+
+.hero-section h1 {
+    font-size: 4.5rem;
+    font-weight: 900;
+    margin-bottom: 1.5rem;
+    color: white;
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    letter-spacing: -2px;
+    background: linear-gradient(to right, #ffffff, #a5d8ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+    font-size: 1.35rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 3rem;
+    line-height: 1.6;
+    font-weight: 300;
+}
+
+/* Auth Buttons */
+.auth-cta {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+}
+
+.btn-primary-glow {
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 50px;
+    border: none;
+    background: white;
+    color: #0F3460;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-primary-glow:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+}
+
+.btn-outline-glass {
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-glass:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-3px);
+}
+
+/* --- Welcome Banner (Logged In) --- */
+.welcome-banner {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(16px);
+    padding: 2.5rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.welcome-banner h2 {
+    color: white;
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.highlight-text {
+    color: #4facfe;
+    text-shadow: 0 0 15px rgba(79, 172, 254, 0.5);
+}
+
+.welcome-banner p {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 1.1rem;
+}
+
+.role-badge {
+    background: rgba(79, 172, 254, 0.2);
+    color: #4facfe;
+    padding: 0.2rem 0.8rem;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: 1px solid rgba(79, 172, 254, 0.3);
+}
+
+/* --- Features Section (Visitor) --- */
+.features-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2.5rem;
+    max-width: 1200px;
+    width: 100%;
+    padding: 4rem 2rem;
+    margin-top: -80px;
+    /* Overlap with hero */
+    z-index: 3;
+}
+
+.feature-card {
+    background: var(--bg-main);
+    /* Fallback or theme var */
+    background-color: #ffffff;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    border-top: 5px solid transparent;
+}
+
+/* Dark mode support logic should be handled by your theme vars, 
+   but explicitly setting bg for white card look here */
+body.dark-mode .feature-card {
+    background-color: #1f2937;
+    /* Dark gray */
+    color: #f3f4f6;
+}
+
+.feature-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+    border-top-color: #4facfe;
+}
+
+.feature-icon {
+    font-size: 3rem;
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1.5rem;
+}
+
+.feature-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    color: #333;
+}
+
+body.dark-mode .feature-card h3 {
+    color: white;
+}
+
+.feature-card p {
+    color: #666;
+    line-height: 1.6;
+}
+
+body.dark-mode .feature-card p {
+    color: #aaa;
+}
+
+
+/* --- Quick Actions (Logged In) --- */
+.dashboard-preview {
+    max-width: 1200px;
+    width: 100%;
+    padding: 2rem;
+    text-align: center;
+    margin-top: -60px;
+    z-index: 3;
+}
+
+.dashboard-preview h3 {
+    display: none;
+    /* Hidden title, visual cues are enough */
+}
+
+.quick-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 2rem;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+body.dark-mode .glass-card {
+    background: #1e293b;
+    border-color: #334155;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 100%);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.glass-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.icon-wrapper {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: white;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.gradient-1 {
+    background: linear-gradient(135deg, #FF9A9E, #FECFEF);
+}
+
+.gradient-2 {
+    background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+}
+
+.gradient-3 {
+    background: linear-gradient(135deg, #84fab0, #8fd3f4);
+}
+
+.card-content h4 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: #2d3748;
+}
+
+.card-content p {
+    font-size: 0.95rem;
+    color: #718096;
+}
+
+body.dark-mode .card-content h4 {
+    color: white;
+}
+
+body.dark-mode .card-content p {
+    color: #94a3b8;
+}
+
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .hero-section {
+        min-height: 500px;
+        clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+    }
+
+    .hero-section h1 {
+        font-size: 2.8rem;
+    }
+
+    .auth-cta {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn-primary-glow,
+    .btn-outline-glass {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .features-section,
+    .dashboard-preview {
+        padding-top: 2rem;
+        margin-top: 0;
+    }
+}
